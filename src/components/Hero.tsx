@@ -4,37 +4,37 @@ import Spline from '@splinetool/react-spline';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       {/* Spline 3D Animation Background */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 opacity-40">
         <Spline scene="https://prod.spline.design/XatbZv7v31a1DoUH/scene.splinecode" />
       </div>
       
       {/* Animated grid background */}
-      <div className="absolute inset-0 grid-pattern opacity-30 z-[1]"></div>
+      <div className="absolute inset-0 grid-pattern opacity-20 z-[1]"></div>
       
       {/* Gradient mesh background */}
-      <div className="absolute inset-0 z-[1]" style={{ background: 'var(--gradient-mesh)' }}></div>
+      <div className="absolute inset-0 z-[2] opacity-60" style={{ background: 'var(--gradient-mesh)' }}></div>
 
       {/* Scanning line effect */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[3]">
         <div className="scan-line absolute w-full h-px bg-gradient-to-r from-transparent via-primary to-transparent opacity-30"></div>
       </div>
 
       {/* Floating geometric shapes */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[3]">
         <div className="absolute top-1/4 left-1/4 w-64 h-64 border border-primary/20 rotate-45 float"></div>
         <div className="absolute bottom-1/3 right-1/4 w-48 h-48 border border-secondary/20 rotate-12 float" style={{ animationDelay: '2s' }}></div>
         <div className="absolute top-1/2 right-1/3 w-32 h-32 border border-accent/20 -rotate-45 float" style={{ animationDelay: '4s' }}></div>
       </div>
 
       {/* Holographic corners */}
-      <div className="absolute top-8 left-8 w-24 h-24 border-l-2 border-t-2 border-primary opacity-50"></div>
-      <div className="absolute top-8 right-8 w-24 h-24 border-r-2 border-t-2 border-accent opacity-50"></div>
-      <div className="absolute bottom-8 left-8 w-24 h-24 border-l-2 border-b-2 border-secondary opacity-50"></div>
-      <div className="absolute bottom-8 right-8 w-24 h-24 border-r-2 border-b-2 border-primary opacity-50"></div>
+      <div className="absolute top-8 left-8 w-24 h-24 border-l-2 border-t-2 border-primary opacity-50 z-[3]"></div>
+      <div className="absolute top-8 right-8 w-24 h-24 border-r-2 border-t-2 border-accent opacity-50 z-[3]"></div>
+      <div className="absolute bottom-8 left-8 w-24 h-24 border-l-2 border-b-2 border-secondary opacity-50 z-[3]"></div>
+      <div className="absolute bottom-8 right-8 w-24 h-24 border-r-2 border-b-2 border-primary opacity-50 z-[3]"></div>
 
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-20">
         <div className="max-w-5xl mx-auto text-center space-y-10">
           {/* Holographic badge */}
           <div className="inline-flex items-center gap-2 px-6 py-2 border border-primary/30 bg-primary/5 backdrop-blur-sm relative group">

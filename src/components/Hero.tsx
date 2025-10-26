@@ -5,16 +5,11 @@ import Spline from '@splinetool/react-spline';
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
-      {/* Spline 3D Animation Background */}
-      <div className="absolute inset-0 z-0 opacity-40">
-        <Spline scene="https://prod.spline.design/XatbZv7v31a1DoUH/scene.splinecode" />
-      </div>
-      
       {/* Animated grid background */}
       <div className="absolute inset-0 grid-pattern opacity-20 z-[1]"></div>
       
       {/* Gradient mesh background */}
-      <div className="absolute inset-0 z-[2] opacity-60" style={{ background: 'var(--gradient-mesh)' }}></div>
+      <div className="absolute inset-0 z-[2] opacity-30" style={{ background: 'var(--gradient-mesh)' }}></div>
 
       {/* Scanning line effect */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-[3]">
@@ -34,8 +29,8 @@ const Hero = () => {
       <div className="absolute bottom-8 left-8 w-24 h-24 border-l-2 border-b-2 border-secondary opacity-50 z-[3]"></div>
       <div className="absolute bottom-8 right-8 w-24 h-24 border-r-2 border-b-2 border-primary opacity-50 z-[3]"></div>
 
-      <div className="container mx-auto px-4 relative z-20">
-        <div className="max-w-5xl mx-auto text-center space-y-10">
+      <div className="container mx-auto px-4 relative z-10 pointer-events-none">
+        <div className="max-w-5xl mx-auto text-center space-y-10 pointer-events-auto">
           {/* Holographic badge */}
           <div className="inline-flex items-center gap-2 px-6 py-2 border border-primary/30 bg-primary/5 backdrop-blur-sm relative group">
             <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-10 transition-opacity"></div>
@@ -108,6 +103,11 @@ const Hero = () => {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* Spline 3D Animation - Interactive Layer */}
+      <div className="absolute inset-0 z-50 opacity-80">
+        <Spline scene="https://prod.spline.design/XatbZv7v31a1DoUH/scene.splinecode" />
       </div>
     </section>
   );

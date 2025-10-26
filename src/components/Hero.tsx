@@ -31,31 +31,6 @@ const Hero = () => {
 
       <div className="container mx-auto px-4 relative z-10 pointer-events-none">
         <div className="max-w-5xl mx-auto text-center space-y-10 pointer-events-auto">
-          {/* Holographic badge */}
-          <div className="inline-flex items-center gap-2 px-6 py-2 border border-primary/30 bg-primary/5 backdrop-blur-sm relative group">
-            <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-10 transition-opacity"></div>
-            <Zap className="w-4 h-4 text-primary" />
-            <span className="text-sm font-mono text-primary uppercase tracking-wider">Next-Gen AI Architecture</span>
-            <div className="absolute -top-px -right-px w-2 h-2 bg-primary animate-ping"></div>
-          </div>
-
-          {/* Main heading with glitch effect */}
-          <div className="space-y-4">
-            <h1 className="text-7xl md:text-9xl font-black leading-none tracking-tighter">
-              <span className="text-foreground/90 text-5xl md:text-7xl block font-light">
-                CUSTOM AI SOLUTIONS
-              </span>
-            </h1>
-          </div>
-
-          {/* Glowing description */}
-          <p className="text-xl md:text-2xl text-muted-foreground font-light max-w-3xl mx-auto leading-relaxed">
-            Pioneering the future of artificial intelligence with{" "}
-            <span className="text-primary text-glow">cutting-edge technology</span>
-            {" "}and{" "}
-            <span className="text-accent text-glow-pink">revolutionary solutions</span>
-          </p>
-
           {/* CTA Buttons with neon effect */}
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8">
             <Button 
@@ -75,29 +50,6 @@ const Hero = () => {
             >
               Access Terminal
             </Button>
-          </div>
-
-          {/* Holographic data displays */}
-          <div className="grid grid-cols-3 gap-8 pt-16 max-w-3xl mx-auto">
-            {[
-              { value: "12+", label: "AI MODULES", color: "primary" },
-              { value: "∞", label: "POSSIBILITIES", color: "secondary" },
-              { value: "24/7", label: "ACTIVE", color: "accent" }
-            ].map((stat, i) => (
-              <div key={i} className="relative group">
-                <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity blur-xl"></div>
-                <div className={`border-2 border-${stat.color}/30 bg-${stat.color}/5 p-6 backdrop-blur-sm relative overflow-hidden`}>
-                  <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary to-transparent"></div>
-                  <div className={`text-4xl font-black text-${stat.color} text-glow mb-2 font-mono`}>
-                    {stat.value}
-                  </div>
-                  <div className="text-xs text-muted-foreground uppercase tracking-widest font-mono">
-                    {stat.label}
-                  </div>
-                  <div className="absolute bottom-0 right-0 w-2 h-2 bg-primary"></div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>

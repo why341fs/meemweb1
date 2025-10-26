@@ -42,9 +42,6 @@ const Hero = () => {
           {/* Main heading with glitch effect */}
           <div className="space-y-4">
             <h1 className="text-7xl md:text-9xl font-black leading-none tracking-tighter">
-              <span className="text-glow text-primary block mb-4">
-                MEEM AI
-              </span>
               <span className="text-foreground/90 text-5xl md:text-7xl block font-light">
                 CUSTOM AI SOLUTIONS
               </span>

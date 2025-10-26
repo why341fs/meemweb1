@@ -24,7 +24,7 @@ const solutions = [
   },
   {
     icon: Video,
-    title: "FACETIME AGENT",
+    title: "VISUAL AGENT",
     code: "VID-002",
     description: "Real-time AI communication with voice and video synthesis",
     gradient: "from-secondary to-accent"

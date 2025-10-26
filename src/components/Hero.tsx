@@ -1,14 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap } from "lucide-react";
+import Spline from '@splinetool/react-spline';
 
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Spline 3D Animation Background */}
+      <div className="absolute inset-0 z-0">
+        <Spline scene="https://prod.spline.design/XatbZv7v31a1DoUH/scene.splinecode" />
+      </div>
+      
       {/* Animated grid background */}
-      <div className="absolute inset-0 grid-pattern opacity-30"></div>
+      <div className="absolute inset-0 grid-pattern opacity-30 z-[1]"></div>
       
       {/* Gradient mesh background */}
-      <div className="absolute inset-0" style={{ background: 'var(--gradient-mesh)' }}></div>
+      <div className="absolute inset-0 z-[1]" style={{ background: 'var(--gradient-mesh)' }}></div>
 
       {/* Scanning line effect */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">

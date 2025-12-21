@@ -23,13 +23,13 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#about" className="text-foreground hover:text-primary transition-colors font-mono text-sm uppercase tracking-wider">
+            <a href="/about" className="text-foreground hover:text-primary transition-colors font-mono text-sm uppercase tracking-wider">
               About Us
             </a>
             <a href="#features" className="text-foreground hover:text-primary transition-colors font-mono text-sm uppercase tracking-wider">
               Systems
             </a>
-            <a href="#contact" className="text-foreground hover:text-primary transition-colors font-mono text-sm uppercase tracking-wider">
+            <a href="/contact" className="text-foreground hover:text-primary transition-colors font-mono text-sm uppercase tracking-wider">
               Contact Us
             </a>
             <Button 

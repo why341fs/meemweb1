@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   return (
@@ -7,7 +8,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <div className="flex items-center space-x-3 group cursor-pointer">
+          <Link to="/" className="flex items-center space-x-3 group cursor-pointer">
             <div className="relative w-10 h-10">
               <div className="absolute inset-0 bg-gradient-primary opacity-50 blur-md group-hover:opacity-70 transition-opacity"></div>
               <div className="relative w-full h-full border-2 border-primary bg-primary/10">
@@ -19,19 +20,19 @@ const Navbar = () => {
               <span className="text-2xl font-black text-primary text-glow font-mono tracking-tighter">MEEM</span>
               <span className="text-2xl font-black text-foreground font-mono tracking-tighter">AI</span>
             </div>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="/about" className="text-foreground hover:text-primary transition-colors font-mono text-sm uppercase tracking-wider">
+            <Link to="/about" className="text-foreground hover:text-primary transition-colors font-mono text-sm uppercase tracking-wider">
               About Us
-            </a>
+            </Link>
             <a href="#features" className="text-foreground hover:text-primary transition-colors font-mono text-sm uppercase tracking-wider">
               Systems
             </a>
-            <a href="/contact" className="text-foreground hover:text-primary transition-colors font-mono text-sm uppercase tracking-wider">
+            <Link to="/contact" className="text-foreground hover:text-primary transition-colors font-mono text-sm uppercase tracking-wider">
               Contact Us
-            </a>
+            </Link>
             <Button 
               variant="outline" 
               className="border-2 border-primary/50 text-primary hover:bg-primary/10 hover:border-primary font-mono uppercase tracking-wider"

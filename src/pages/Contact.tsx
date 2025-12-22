@@ -15,22 +15,40 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
+
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       toast.error("Please fill in all fields");
       return;
     }
 
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    toast.success("Message sent successfully! We'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
-    setIsSubmitting(false);
+
+    try {
+      const formEl = e.currentTarget as HTMLFormElement;
+      const formDataToSend = new FormData(formEl);
+
+      const res = await fetch(formEl.action, {
+        method: formEl.method,
+        body: formDataToSend,
+      });
+
+      if (!res.ok) {
+        const err = await res.text();
+        console.error('Form submission error', err);
+        toast.error('Unable to send message. Please try again later.');
+      } else {
+        toast.success("Message sent successfully! We'll get back to you soon.");
+        setFormData({ name: "", email: "", message: "" });
+        formEl.reset();
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error('An unexpected error occurred. Please try again later.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -111,36 +129,49 @@ const Contact = () => {
             {/* Contact Form */}
             <div className="border border-primary/30 bg-card/50 p-8">
               <h3 className="text-2xl font-black text-foreground mb-6">Send a Message</h3>
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form
+                action="https://api.web3forms.com/submit"
+                method="POST"
+                onSubmit={handleSubmit}
+                className="space-y-6"
+              >
+                <input type="hidden" name="access_key" value="63d27dda-99ab-479f-9f7c-93534ba964bd" />
+
                 <div className="space-y-2">
                   <label className="text-sm font-mono text-muted-foreground uppercase tracking-wider">Name</label>
                   <Input
+                    name="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your name"
                     className="border-primary/30 bg-background/50 focus:border-primary"
                     maxLength={100}
+                    required
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-mono text-muted-foreground uppercase tracking-wider">Email</label>
                   <Input
+                    name="email"
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="your@email.com"
                     className="border-primary/30 bg-background/50 focus:border-primary"
                     maxLength={255}
+                    required
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-mono text-muted-foreground uppercase tracking-wider">Message</label>
                   <Textarea
+                    name="message"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell us about your project..."
                     className="border-primary/30 bg-background/50 focus:border-primary min-h-[150px]"
                     maxLength={1000}
+                    required
                   />
                 </div>
                 <Button 

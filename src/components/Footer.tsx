@@ -1,3 +1,6 @@
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { Link } from "react-router-dom";
+
 const Footer = () => {
   return (
     <footer className="relative py-16 px-4 border-t-2 border-primary/30 bg-card/20 overflow-hidden">
@@ -12,16 +15,9 @@ const Footer = () => {
           {/* Brand */}
           <div className="space-y-6">
             <div className="flex items-center space-x-3">
-              <div className="relative w-10 h-10">
-                <div className="absolute inset-0 bg-gradient-primary opacity-50 blur-md"></div>
-                <div className="relative w-full h-full border-2 border-primary bg-primary/10">
-                  <div className="absolute top-1 left-1 w-2 h-2 bg-primary"></div>
-                  <div className="absolute bottom-1 right-1 w-2 h-2 bg-accent"></div>
-                </div>
-              </div>
               <div>
-                <span className="text-xl font-black text-primary font-mono">MEEM</span>
-                <span className="text-xl font-black text-foreground font-mono">AI</span>
+                <span className="text-2xl font-extrabold font-sans tracking-tight text-primary">Meem</span>
+                <span className="text-2xl font-extrabold font-sans tracking-tight text-white ml-1">Ai</span>
               </div>
             </div>
             <p className="text-sm text-muted-foreground font-light">
@@ -37,62 +33,83 @@ const Footer = () => {
           {/* Modules */}
           <div>
             <h4 className="font-black text-foreground mb-6 uppercase tracking-wider text-sm font-mono border-b border-primary/30 pb-2">Modules</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground font-mono">
-              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
-                <span className="text-primary">›</span> Custom LLM
-              </a></li>
-              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
-                <span className="text-primary">›</span> Voice Agents
-              </a></li>
-              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
-                <span className="text-primary">›</span> Medical AI
-              </a></li>
-              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2">
-                <span className="text-primary">›</span> AR Navigation
-              </a></li>
-            </ul>
+            <div className="text-sm text-muted-foreground">
+              <Accordion type="single" collapsible className="space-y-2">
+                <AccordionItem value="custom-llm">
+                  <AccordionTrigger className="font-mono"><Link to="/systems" onClick={(e)=>e.stopPropagation()}>Custom LLM</Link></AccordionTrigger>
+                  <AccordionContent>Proprietary language models tuned to your domain and infrastructure to power secure and efficient applications.</AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="voice-agents">
+                  <AccordionTrigger className="font-mono"><Link to="/systems" onClick={(e)=>e.stopPropagation()}>Voice Agents</Link></AccordionTrigger>
+                  <AccordionContent>Voice-enabled assistants and telephony integrations for natural, reliable interactions at scale.</AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="medical-ai">
+                  <AccordionTrigger className="font-mono"><Link to="/systems" onClick={(e)=>e.stopPropagation()}>Medical AI</Link></AccordionTrigger>
+                  <AccordionContent>Clinical-grade tools designed to assist workflows and improve documentation, prioritizing privacy and safety.</AccordionContent>
+                </AccordionItem>
+
+              </Accordion>
+            </div>
           </div>
 
           {/* Core */}
           <div>
             <h4 className="font-black text-foreground mb-6 uppercase tracking-wider text-sm font-mono border-b border-accent/30 pb-2">Core</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground font-mono">
-              <li><a href="#" className="hover:text-accent transition-colors flex items-center gap-2">
-                <span className="text-accent">›</span> About
-              </a></li>
-              <li><a href="#" className="hover:text-accent transition-colors flex items-center gap-2">
-                <span className="text-accent">›</span> Careers
-              </a></li>
-              <li><a href="#" className="hover:text-accent transition-colors flex items-center gap-2">
-                <span className="text-accent">›</span> Research
-              </a></li>
-              <li><a href="#" className="hover:text-accent transition-colors flex items-center gap-2">
-                <span className="text-accent">›</span> Contact
-              </a></li>
-            </ul>
+            <div className="text-sm text-muted-foreground">
+              <Accordion type="single" collapsible className="space-y-2">
+                <AccordionItem value="about">
+                  <AccordionTrigger className="font-mono"><Link to="/about" onClick={(e)=>e.stopPropagation()}>About</Link></AccordionTrigger>
+                  <AccordionContent>Learn about our mission, team, and approach to building ethical AI that drives impact.</AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="careers">
+                  <AccordionTrigger className="font-mono">Careers</AccordionTrigger>
+                  <AccordionContent>Opportunities to join our engineering, research, and product teams in building inclusive AI solutions.</AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="research">
+                  <AccordionTrigger className="font-mono">Research</AccordionTrigger>
+                  <AccordionContent>Our published work and collaborations that advance safe and practical AI systems.</AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="contact">
+                  <AccordionTrigger className="font-mono"><Link to="/contact" onClick={(e)=>e.stopPropagation()}>Contact</Link></AccordionTrigger>
+                  <AccordionContent>Get in touch to discuss partnerships, demos, or accessibility and healthcare initiatives.</AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
           </div>
 
           {/* Legal */}
           <div>
             <h4 className="font-black text-foreground mb-6 uppercase tracking-wider text-sm font-mono border-b border-secondary/30 pb-2">Legal</h4>
-            <ul className="space-y-3 text-sm text-muted-foreground font-mono">
-              <li><a href="#" className="hover:text-secondary transition-colors flex items-center gap-2">
-                <span className="text-secondary">›</span> Privacy
-              </a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors flex items-center gap-2">
-                <span className="text-secondary">›</span> Terms
-              </a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors flex items-center gap-2">
-                <span className="text-secondary">›</span> Security
-              </a></li>
-            </ul>
+            <div className="text-sm text-muted-foreground">
+              <Accordion type="single" collapsible className="space-y-2">
+                <AccordionItem value="privacy">
+                  <AccordionTrigger className="font-mono">Privacy</AccordionTrigger>
+                  <AccordionContent>Details on data handling, privacy practices, and compliance measures.</AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="terms">
+                  <AccordionTrigger className="font-mono">Terms</AccordionTrigger>
+                  <AccordionContent>Legal terms governing the use of our services and platforms.</AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="security">
+                  <AccordionTrigger className="font-mono">Security</AccordionTrigger>
+                  <AccordionContent>Information about our security posture and best practices to protect customer data.</AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-primary/30 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-sm text-muted-foreground font-mono">
-            <span className="text-primary">©</span> {new Date().getFullYear()} MEEM AI
+            <span className="text-primary">©</span> {new Date().getFullYear()} Meem Ai
             <span className="text-primary ml-2">•</span>
             <span className="ml-2">ALL RIGHTS RESERVED</span>
           </div>

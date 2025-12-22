@@ -42,8 +42,8 @@ const FeaturesSection = () => {
           <div className="inline-block border border-primary/30 px-8 py-3 font-mono text-primary text-sm uppercase tracking-widest bg-primary/5">
             System Advantages
           </div>
-          <h2 className="text-5xl md:text-7xl font-black text-foreground uppercase tracking-tight">
-            WHY <span className="text-accent text-glow-pink">MEEM</span>
+          <h2 className="text-4xl md:text-6xl font-semibold text-foreground font-sans tracking-normal">
+            Why Meem
           </h2>
         </div>
 

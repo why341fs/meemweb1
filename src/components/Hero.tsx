@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import Spline from '@splinetool/react-spline';
 
 const Hero = () => {
@@ -46,16 +47,17 @@ const Hero = () => {
             <Button 
               size="lg" 
               variant="outline"
+              asChild
               className="border-2 border-accent text-accent hover:bg-accent/10 font-mono uppercase tracking-wider px-8 py-6 text-lg shadow-neon-pink hover:shadow-neon-pink transition-all duration-300"
             >
-              Access Terminal
+              <Link to="/contact">Contact Us</Link>
             </Button>
           </div>
         </div>
       </div>
 
-      {/* Spline 3D Animation - Interactive Layer */}
-      <div className="absolute inset-0 z-50 opacity-80">
+      {/* Spline 3D Animation - interactive background */}
+      <div className="absolute inset-0 z-10 opacity-80 pointer-events-auto">
         <Spline scene="https://prod.spline.design/XatbZv7v31a1DoUH/scene.splinecode" />
       </div>
     </section>

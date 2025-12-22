@@ -7,6 +7,10 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    // Allow Render host so the deploy environment can connect
+    allowedHosts: [
+      "meemweb9t.onrender.com",
+    ],
   },
   plugins: [react()].filter(Boolean),
   resolve: {

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Mail, Phone, X, MessageSquare } from "lucide-react";
+import { Mail, Phone, X, MessageSquare, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const EMAIL = "maram0310200@gmail.com";
@@ -23,6 +23,12 @@ const ContactBubble: React.FC = () => {
               <Button variant="ghost" className="bg-card/80 border border-primary/20 hover:bg-primary/10 px-4 py-2 rounded-full shadow-md">
                 <Phone className="w-4 h-4 mr-2" />
                 <span className="text-sm font-mono">Call</span>
+              </Button>
+            </a>
+            <a href="https://www.instagram.com/meem.ai_/" target="_blank" rel="noopener noreferrer" className="inline-flex">
+              <Button variant="ghost" className="bg-card/80 border border-primary/20 hover:bg-primary/10 px-4 py-2 rounded-full shadow-md">
+                <Instagram className="w-4 h-4 mr-2" />
+                <span className="text-sm font-mono">Instagram</span>
               </Button>
             </a>
           </div>

@@ -7,6 +7,8 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    // Allow Render preview host so the dev server accepts proxied requests
+    allowedHosts: ["meemweb9t.onrender.com"],
   },
   plugins: [react()].filter(Boolean),
   resolve: {

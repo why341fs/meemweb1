@@ -31,28 +31,7 @@ const Hero = () => {
       <div className="absolute bottom-8 right-8 w-24 h-24 border-r-2 border-b-2 border-primary opacity-50 z-[3]"></div>
 
       <div className="container mx-auto px-4 relative z-10 pointer-events-none">
-        <div className="max-w-5xl mx-auto text-center space-y-10 pointer-events-auto">
-          {/* CTA Buttons with neon effect */}
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8">
-            <Button 
-              size="lg" 
-              className="relative group bg-primary text-primary-foreground hover:bg-primary/90 font-mono uppercase tracking-wider px-8 py-6 text-lg border-2 border-primary shadow-neon hover:shadow-neon transition-all duration-300 overflow-hidden"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                Initialize System
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-primary via-secondary to-primary opacity-0 group-hover:opacity-30 transition-opacity animate-pulse"></div>
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline"
-              asChild
-              className="border-2 border-accent text-accent hover:bg-accent/10 font-mono uppercase tracking-wider px-8 py-6 text-lg shadow-neon-pink hover:shadow-neon-pink transition-all duration-300"
-            >
-              <Link to="/contact">Contact Us</Link>
-            </Button>
-          </div>
+          <div className="max-w-5xl mx-auto text-center space-y-10 pointer-events-auto">
         </div>
       </div>
 

@@ -8,6 +8,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Systems from "./pages/Systems";
 import NotFound from "./pages/NotFound";
+import ContactBubble from "@/components/ContactBubble";
 
 const queryClient = new QueryClient();
 
@@ -16,6 +17,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <ContactBubble />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />

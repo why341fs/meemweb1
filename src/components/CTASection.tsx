@@ -77,8 +77,8 @@ const CTASection = () => {
                 </div>
                 <p className="text-sm font-mono">
                   <span className="text-primary">://</span>
-                  <a href="mailto:info@meemai.ai" className="text-accent hover:text-primary transition-colors">
-                    info@meemai.ai
+                  <a href="mailto:meemaitech@gmail.com" className="text-accent hover:text-primary transition-colors">
+                    meemaitech@gmail.com
                   </a>
                 </p>
               </div>

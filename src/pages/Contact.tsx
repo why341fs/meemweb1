@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { Mail, Phone, Send, MapPin } from "lucide-react";
 import { toast } from "sonner";
 
 const Contact = () => {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -62,13 +64,13 @@ const Contact = () => {
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-6 py-2 border border-accent/30 bg-accent/5 backdrop-blur-sm">
               <Mail className="w-4 h-4 text-accent" />
-              <span className="text-sm font-mono text-accent uppercase tracking-wider">Get in Touch</span>
+              <span className="text-sm font-mono text-accent uppercase tracking-wider">{t("contact.getInTouch")}</span>
             </div>
             <h1 className="text-5xl md:text-7xl font-black text-foreground leading-tight">
-              Contact <span className="text-accent text-glow-pink">Us</span>
+              {t("contact.title")}
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Ready to transform your business with AI? Reach out to us and let's discuss your next project.
+              {t("contact.subtitle")}
             </p>
           </div>
         </div>
@@ -81,36 +83,49 @@ const Contact = () => {
             {/* Contact Info */}
             <div className="space-y-8">
               <h2 className="text-3xl font-black text-foreground">
-                Let's <span className="text-primary">Connect</span>
+                {t("contact.connect")}
               </h2>
               <p className="text-lg text-muted-foreground">
-                Have a question or want to work together? We'd love to hear from you. Reach out through any of the channels below.
+                {t("contact.connectDesc")}
               </p>
               
               <div className="space-y-6">
                 <a 
-                  href="mailto:maram0310200@gmail.com" 
+                  href="mailto:meemaitech@gmail.com" 
                   className="flex items-center gap-4 p-4 border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors group"
                 >
                   <div className="w-12 h-12 border border-primary/50 bg-primary/10 flex items-center justify-center">
                     <Mail className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <span className="block text-xs font-mono text-muted-foreground uppercase tracking-wider">Email</span>
-                    <span className="text-foreground group-hover:text-primary transition-colors">maram0310200@gmail.com</span>
+                    <span className="block text-xs font-mono text-muted-foreground uppercase tracking-wider">{t("contact.email")}</span>
+                    <span className="text-foreground group-hover:text-primary transition-colors">meemaitech@gmail.com</span>
+                  </div>
+                </a>
+
+                <a 
+                  href="mailto:meemai.support@gmail.com" 
+                  className="flex items-center gap-4 p-4 border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors group"
+                >
+                  <div className="w-12 h-12 border border-primary/50 bg-primary/10 flex items-center justify-center">
+                    <Mail className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <span className="block text-xs font-mono text-muted-foreground uppercase tracking-wider">{t("contact.support")}</span>
+                    <span className="text-foreground group-hover:text-primary transition-colors">meemai.support@gmail.com</span>
                   </div>
                 </a>
                 
                 <a 
-                  href="tel:39117780" 
+                  href="tel:38900229" 
                   className="flex items-center gap-4 p-4 border border-accent/30 bg-accent/5 hover:bg-accent/10 transition-colors group"
                 >
                   <div className="w-12 h-12 border border-accent/50 bg-accent/10 flex items-center justify-center">
                     <Phone className="w-6 h-6 text-accent" />
                   </div>
                   <div>
-                    <span className="block text-xs font-mono text-muted-foreground uppercase tracking-wider">Phone</span>
-                    <span className="text-foreground group-hover:text-accent transition-colors">39117780</span>
+                    <span className="block text-xs font-mono text-muted-foreground uppercase tracking-wider">{t("contact.phone")}</span>
+                    <span className="text-foreground group-hover:text-accent transition-colors">38900229</span>
                   </div>
                 </a>
 
@@ -119,8 +134,8 @@ const Contact = () => {
                     <MapPin className="w-6 h-6 text-secondary" />
                   </div>
                   <div>
-                    <span className="block text-xs font-mono text-muted-foreground uppercase tracking-wider">Location</span>
-                    <span className="text-foreground">Available Worldwide</span>
+                    <span className="block text-xs font-mono text-muted-foreground uppercase tracking-wider">{t("contact.location")}</span>
+                    <span className="text-foreground">{t("contact.worldwide")}</span>
                   </div>
                 </div>
               </div>
@@ -128,7 +143,7 @@ const Contact = () => {
 
             {/* Contact Form */}
             <div className="border border-primary/30 bg-card/50 p-8">
-              <h3 className="text-2xl font-black text-foreground mb-6">Send a Message</h3>
+              <h3 className="text-2xl font-black text-foreground mb-6">{t("contact.sendMessage")}</h3>
               <form
                 action="https://api.web3forms.com/submit"
                 method="POST"
@@ -138,7 +153,7 @@ const Contact = () => {
                 <input type="hidden" name="access_key" value="63d27dda-99ab-479f-9f7c-93534ba964bd" />
 
                 <div className="space-y-2">
-                  <label className="text-sm font-mono text-muted-foreground uppercase tracking-wider">Name</label>
+                  <label className="text-sm font-mono text-muted-foreground uppercase tracking-wider">{t("contact.name")}</label>
                   <Input
                     name="name"
                     value={formData.name}
@@ -150,7 +165,7 @@ const Contact = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-mono text-muted-foreground uppercase tracking-wider">Email</label>
+                  <label className="text-sm font-mono text-muted-foreground uppercase tracking-wider">{t("contact.email")}</label>
                   <Input
                     name="email"
                     type="email"
@@ -163,7 +178,7 @@ const Contact = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-mono text-muted-foreground uppercase tracking-wider">Message</label>
+                  <label className="text-sm font-mono text-muted-foreground uppercase tracking-wider">{t("contact.message")}</label>
                   <Textarea
                     name="message"
                     value={formData.message}
@@ -180,11 +195,11 @@ const Contact = () => {
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-mono uppercase tracking-wider"
                 >
                   {isSubmitting ? (
-                    "Sending..."
+                    t("contact.sending")
                   ) : (
                     <>
                       <Send className="w-4 h-4 mr-2" />
-                      Send Message
+                      {t("contact.send")}
                     </>
                   )}
                 </Button>

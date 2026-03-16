@@ -1,9 +1,8 @@
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
 import Spline from '@splinetool/react-spline';
+import { useTranslation } from "react-i18next";
 
 const Hero = () => {
+  const { t } = useTranslation();
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       {/* Animated grid background */}
@@ -31,7 +30,13 @@ const Hero = () => {
       <div className="absolute bottom-8 right-8 w-24 h-24 border-r-2 border-b-2 border-primary opacity-50 z-[3]"></div>
 
       <div className="container mx-auto px-4 relative z-10 pointer-events-none">
-          <div className="max-w-5xl mx-auto text-center space-y-10 pointer-events-auto">
+        <div className="max-w-5xl mx-auto text-center space-y-6 pointer-events-auto">
+          <h1 className="text-4xl md:text-6xl font-black text-foreground uppercase tracking-tight">
+            {t("home.heroTitle")}
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+            {t("home.heroSubtitle")}
+          </p>
         </div>
       </div>
 

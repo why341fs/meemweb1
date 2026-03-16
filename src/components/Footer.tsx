@@ -1,7 +1,9 @@
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const Footer = () => {
+  const { t } = useTranslation();
   return (
     <footer className="relative py-16 px-4 border-t-2 border-primary/30 bg-card/20 overflow-hidden">
       {/* Grid pattern */}
@@ -21,7 +23,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-sm text-muted-foreground font-light">
-              Next-generation AI solutions for the future of intelligence
+              {t("footer.tagline")}
             </p>
             <div className="flex gap-2">
               <div className="w-2 h-2 bg-primary animate-pulse"></div>
@@ -32,22 +34,22 @@ const Footer = () => {
 
           {/* Modules */}
           <div>
-            <h4 className="font-black text-foreground mb-6 uppercase tracking-wider text-sm font-mono border-b border-primary/30 pb-2">Modules</h4>
+            <h4 className="font-black text-foreground mb-6 uppercase tracking-wider text-sm font-mono border-b border-primary/30 pb-2">{t("footer.modules")}</h4>
             <div className="text-sm text-muted-foreground">
               <Accordion type="single" collapsible className="space-y-2">
                 <AccordionItem value="custom-llm">
-                  <AccordionTrigger className="font-mono"><Link to="/systems" onClick={(e)=>e.stopPropagation()}>Custom LLM</Link></AccordionTrigger>
-                  <AccordionContent>Proprietary language models tuned to your domain and infrastructure to power secure and efficient applications.</AccordionContent>
+                  <AccordionTrigger className="font-mono"><Link to="/systems" onClick={(e)=>e.stopPropagation()}>{t("footer.customLlm")}</Link></AccordionTrigger>
+                  <AccordionContent>{t("footer.customLlmDesc")}</AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="voice-agents">
-                  <AccordionTrigger className="font-mono"><Link to="/systems" onClick={(e)=>e.stopPropagation()}>Voice Agents</Link></AccordionTrigger>
-                  <AccordionContent>Voice-enabled assistants and telephony integrations for natural, reliable interactions at scale.</AccordionContent>
+                  <AccordionTrigger className="font-mono"><Link to="/systems" onClick={(e)=>e.stopPropagation()}>{t("footer.voiceAgents")}</Link></AccordionTrigger>
+                  <AccordionContent>{t("footer.voiceAgentsDesc")}</AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="medical-ai">
-                  <AccordionTrigger className="font-mono"><Link to="/systems" onClick={(e)=>e.stopPropagation()}>Medical AI</Link></AccordionTrigger>
-                  <AccordionContent>Clinical-grade tools designed to assist workflows and improve documentation, prioritizing privacy and safety.</AccordionContent>
+                  <AccordionTrigger className="font-mono"><Link to="/systems" onClick={(e)=>e.stopPropagation()}>{t("footer.medicalAi")}</Link></AccordionTrigger>
+                  <AccordionContent>{t("footer.medicalAiDesc")}</AccordionContent>
                 </AccordionItem>
 
               </Accordion>
@@ -56,27 +58,27 @@ const Footer = () => {
 
           {/* Core */}
           <div>
-            <h4 className="font-black text-foreground mb-6 uppercase tracking-wider text-sm font-mono border-b border-accent/30 pb-2">Core</h4>
+            <h4 className="font-black text-foreground mb-6 uppercase tracking-wider text-sm font-mono border-b border-accent/30 pb-2">{t("footer.core")}</h4>
             <div className="text-sm text-muted-foreground">
               <Accordion type="single" collapsible className="space-y-2">
                 <AccordionItem value="about">
-                  <AccordionTrigger className="font-mono"><Link to="/about" onClick={(e)=>e.stopPropagation()}>About</Link></AccordionTrigger>
-                  <AccordionContent>Learn about our mission, team, and approach to building ethical AI that drives impact.</AccordionContent>
+                  <AccordionTrigger className="font-mono"><Link to="/about" onClick={(e)=>e.stopPropagation()}>{t("footer.about")}</Link></AccordionTrigger>
+                  <AccordionContent>{t("footer.aboutDesc")}</AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="careers">
-                  <AccordionTrigger className="font-mono">Careers</AccordionTrigger>
-                  <AccordionContent>Opportunities to join our engineering, research, and product teams in building inclusive AI solutions.</AccordionContent>
+                  <AccordionTrigger className="font-mono">{t("footer.careers")}</AccordionTrigger>
+                  <AccordionContent>{t("footer.careersDesc")}</AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="research">
-                  <AccordionTrigger className="font-mono">Research</AccordionTrigger>
-                  <AccordionContent>Our published work and collaborations that advance safe and practical AI systems.</AccordionContent>
+                  <AccordionTrigger className="font-mono">{t("footer.research")}</AccordionTrigger>
+                  <AccordionContent>{t("footer.researchDesc")}</AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="contact">
-                  <AccordionTrigger className="font-mono"><Link to="/contact" onClick={(e)=>e.stopPropagation()}>Contact</Link></AccordionTrigger>
-                  <AccordionContent>Get in touch to discuss partnerships, demos, or accessibility and healthcare initiatives.</AccordionContent>
+                  <AccordionTrigger className="font-mono"><Link to="/contact" onClick={(e)=>e.stopPropagation()}>{t("footer.contact")}</Link></AccordionTrigger>
+                  <AccordionContent>{t("footer.contactDesc")}</AccordionContent>
                 </AccordionItem>
               </Accordion>
             </div>
@@ -84,22 +86,22 @@ const Footer = () => {
 
           {/* Legal */}
           <div>
-            <h4 className="font-black text-foreground mb-6 uppercase tracking-wider text-sm font-mono border-b border-secondary/30 pb-2">Legal</h4>
+            <h4 className="font-black text-foreground mb-6 uppercase tracking-wider text-sm font-mono border-b border-secondary/30 pb-2">{t("footer.legal")}</h4>
             <div className="text-sm text-muted-foreground">
               <Accordion type="single" collapsible className="space-y-2">
                 <AccordionItem value="privacy">
-                  <AccordionTrigger className="font-mono">Privacy</AccordionTrigger>
-                  <AccordionContent>Details on data handling, privacy practices, and compliance measures.</AccordionContent>
+                  <AccordionTrigger className="font-mono">{t("footer.privacy")}</AccordionTrigger>
+                  <AccordionContent>{t("footer.privacyDesc")}</AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="terms">
-                  <AccordionTrigger className="font-mono">Terms</AccordionTrigger>
-                  <AccordionContent>Legal terms governing the use of our services and platforms.</AccordionContent>
+                  <AccordionTrigger className="font-mono">{t("footer.terms")}</AccordionTrigger>
+                  <AccordionContent>{t("footer.termsDesc")}</AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="security">
-                  <AccordionTrigger className="font-mono">Security</AccordionTrigger>
-                  <AccordionContent>Information about our security posture and best practices to protect customer data.</AccordionContent>
+                  <AccordionTrigger className="font-mono">{t("footer.security")}</AccordionTrigger>
+                  <AccordionContent>{t("footer.securityDesc")}</AccordionContent>
                 </AccordionItem>
               </Accordion>
             </div>
@@ -111,11 +113,11 @@ const Footer = () => {
           <div className="text-sm text-muted-foreground font-mono">
             <span className="text-primary">©</span> {new Date().getFullYear()} Meem Ai
             <span className="text-primary ml-2">•</span>
-            <span className="ml-2">ALL RIGHTS RESERVED</span>
+            <span className="ml-2">{t("footer.copyright")}</span>
           </div>
           <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
             <div className="w-2 h-2 bg-primary animate-pulse"></div>
-            <span className="text-primary uppercase tracking-wider">System Online</span>
+            <span className="text-primary uppercase tracking-wider">{t("footer.systemOnline")}</span>
           </div>
         </div>
       </div>

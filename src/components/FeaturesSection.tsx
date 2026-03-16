@@ -1,33 +1,14 @@
 import { Code, Shield, Zap, HeadphonesIcon } from "lucide-react";
-
-const features = [
-  {
-    icon: Code,
-    title: "CUSTOM BUILT",
-    code: "DEV",
-    description: "Engineered from the ground up for your specific requirements"
-  },
-  {
-    icon: Shield,
-    title: "MILITARY GRADE",
-    code: "SEC",
-    description: "Fortress-level encryption and security protocols"
-  },
-  {
-    icon: Zap,
-    title: "QUANTUM SPEED",
-    code: "SPD",
-    description: "Microsecond response times with neural optimization"
-  },
-  {
-    icon: HeadphonesIcon,
-    title: "ALWAYS ONLINE",
-    code: "SUP",
-    description: "24/7 monitoring and instant response deployment"
-  }
-];
+import { useTranslation } from "react-i18next";
 
 const FeaturesSection = () => {
+  const { t } = useTranslation();
+  const features = [
+    { icon: Code, titleKey: "home.customBuilt", codeKey: "home.customBuiltCode", descKey: "home.customBuiltDesc" },
+    { icon: Shield, titleKey: "home.militaryGrade", codeKey: "home.militaryGradeCode", descKey: "home.militaryGradeDesc" },
+    { icon: Zap, titleKey: "home.quantumSpeed", codeKey: "home.quantumSpeedCode", descKey: "home.quantumSpeedDesc" },
+    { icon: HeadphonesIcon, titleKey: "home.alwaysOnline", codeKey: "home.alwaysOnlineCode", descKey: "home.alwaysOnlineDesc" },
+  ];
   return (
     <section className="py-32 px-4 relative overflow-hidden">
       {/* Animated background */}
@@ -40,10 +21,10 @@ const FeaturesSection = () => {
       <div className="container mx-auto relative z-10">
         <div className="text-center mb-20 space-y-6">
           <div className="inline-block border border-primary/30 px-8 py-3 font-mono text-primary text-sm uppercase tracking-widest bg-primary/5">
-            System Advantages
+            {t("home.systemAdvantages")}
           </div>
           <h2 className="text-4xl md:text-6xl font-semibold text-foreground font-sans tracking-normal">
-            Why Meem
+            {t("home.whyMeem")}
           </h2>
         </div>
 
@@ -67,7 +48,7 @@ const FeaturesSection = () => {
                 <div className="space-y-6">
                   {/* Module code */}
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-accent uppercase">{feature.code}</span>
+                    <span className="font-mono text-xs text-accent uppercase">{t(feature.codeKey)}</span>
                     <div className="flex gap-1">
                       <div className="w-1 h-1 bg-primary"></div>
                       <div className="w-1 h-1 bg-accent"></div>
@@ -86,10 +67,10 @@ const FeaturesSection = () => {
                   {/* Content */}
                   <div className="text-center space-y-3">
                     <h3 className="text-xl font-black text-foreground uppercase tracking-wide font-mono">
-                      {feature.title}
+                      {t(feature.titleKey)}
                     </h3>
                     <p className="text-muted-foreground text-sm leading-relaxed">
-                      {feature.description}
+                      {t(feature.descKey)}
                     </p>
                   </div>
 

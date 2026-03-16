@@ -124,4 +124,45 @@ All colors MUST be HSL.
   .animate-fade-up {
     animation: fade-up 600ms ease forwards;
   }
+
+  /* Meem Special: Earth globe (equirectangular scroll) */
+  @keyframes earth-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .animate-earth-scroll {
+    animation: earth-scroll 40s linear infinite;
+  }
+
+  @keyframes globe-float-subtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .animate-globe-float-subtle {
+    animation: globe-float-subtle 8s ease-in-out infinite;
+  }
+
+  @keyframes orbit-slow {
+    from { transform: rotateZ(0deg); }
+    to { transform: rotateZ(360deg); }
+  }
+
+  .animate-orbit-slow {
+    animation: orbit-slow 45s linear infinite;
+  }
+
+  .animate-orbit-reverse {
+    animation: orbit-slow 55s linear infinite reverse;
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-special-fade-in {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
 }

@@ -1,9 +1,11 @@
+import { useTranslation } from "react-i18next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Server, Database, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Systems = () => {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-background pt-20">
       <Navbar />
@@ -11,8 +13,8 @@ const Systems = () => {
       {/* Hero */}
       <header className="pt-12 pb-8 px-4">
         <div className="container mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-foreground">Systems</h1>
-          <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">Explore the two specialist branches of Meem Ai and the core systems we design to power them.</p>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-foreground">{t("systems.title")}</h1>
+          <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">{t("systems.subtitle")}</p>
         </div>
       </header>
 
@@ -21,25 +23,25 @@ const Systems = () => {
         <div className="container mx-auto grid gap-8 md:grid-cols-2 items-stretch">
           <div className="p-8 rounded-lg bg-card/60 border border-border shadow-sm h-full flex flex-col justify-between">
             <div>
-              <h2 className="text-2xl font-bold">Meem Ai Health</h2>
-              <p className="mt-2 text-muted-foreground">Focused on healthcare partners—helping improve clinical workflows, documentation, and diagnostic support with privacy and safety in mind.</p>
+              <h2 className="text-2xl font-bold">{t("systems.meemHealth")}</h2>
+              <p className="mt-2 text-muted-foreground">{t("systems.meemHealthDesc")}</p>
             </div>
 
             <div className="mt-6 flex gap-3">
-              <Link to="/contact" className="inline-block px-5 py-2 bg-primary text-white rounded">Contact Sales</Link>
-              <a href="#features" className="inline-block px-5 py-2 border border-primary text-primary rounded">Learn more</a>
+              <Link to="/contact" className="inline-block px-5 py-2 bg-primary text-white rounded">{t("systems.contactSales")}</Link>
+              <Link to="/systems/health" className="inline-block px-5 py-2 border border-primary text-primary rounded">{t("systems.learnMore")}</Link>
             </div>
           </div>
 
           <div className="p-8 rounded-lg bg-card/60 border border-border shadow-sm h-full flex flex-col justify-between">
             <div>
-              <h2 className="text-2xl font-bold">Meem Ai Special</h2>
-              <p className="mt-2 text-muted-foreground">Designing inclusive, assistive AI for people with disabilities—products that increase accessibility, independence, and quality of life.</p>
+              <h2 className="text-2xl font-bold">{t("systems.meemSpecial")}</h2>
+              <p className="mt-2 text-muted-foreground">{t("systems.meemSpecialDesc")}</p>
             </div>
 
             <div className="mt-6 flex gap-3">
-              <Link to="/contact" className="inline-block px-5 py-2 bg-primary text-white rounded">Contact Us</Link>
-              <a href="#features" className="inline-block px-5 py-2 border border-accent text-accent rounded">Read more</a>
+              <Link to="/contact" className="inline-block px-5 py-2 bg-primary text-white rounded">{t("systems.contactUs")}</Link>
+              <Link to="/systems/special" className="inline-block px-5 py-2 border border-accent text-accent rounded">{t("systems.readMore")}</Link>
             </div>
           </div>
         </div>
@@ -48,7 +50,7 @@ const Systems = () => {
       {/* Core Systems Grid */}
       <section id="features" className="px-4 pb-16">
         <div className="container mx-auto">
-          <h3 className="text-2xl font-bold mb-6">Core Systems</h3>
+          <h3 className="text-2xl font-bold mb-6">{t("systems.coreSystems")}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="p-6 rounded-lg bg-card/50 border border-border">
               <div className="flex items-center gap-3">
@@ -86,11 +88,11 @@ const Systems = () => {
       {/* CTA */}
       <section className="px-4 pb-20">
         <div className="container mx-auto text-center">
-          <h3 className="text-2xl font-bold mb-4">Ready to evaluate a pilot?</h3>
-          <p className="text-muted-foreground mb-6">Tell us about your goals and we'll propose a short pilot to demonstrate value.</p>
+          <h3 className="text-2xl font-bold mb-4">{t("systems.pilotCta")}</h3>
+          <p className="text-muted-foreground mb-6">{t("systems.pilotDesc")}</p>
           <div className="flex justify-center gap-4">
-            <Link to="/contact" className="inline-block px-6 py-3 bg-primary text-white rounded">Request a pilot</Link>
-            <a href="mailto:hello@meemai.com" className="inline-block px-6 py-3 border border-primary text-primary rounded">Email us</a>
+            <Link to="/contact" className="inline-block px-6 py-3 bg-primary text-white rounded">{t("systems.requestPilot")}</Link>
+            <a href="mailto:meemaitech@gmail.com" className="inline-block px-6 py-3 border border-primary text-primary rounded">{t("systems.emailUs")}</a>
           </div>
         </div>
       </section>
